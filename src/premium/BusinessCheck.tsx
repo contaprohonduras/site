@@ -1,0 +1,25 @@
+import {ClipboardCheck,FileText,BarChart3,ShieldCheck,Workflow,LockKeyhole} from 'lucide-react';
+const areas = [
+ {title:'Organización contable',questions:['¿Registra sus operaciones y conserva sus documentos de soporte de forma ordenada?','¿Revisa periódicamente los saldos contables y las conciliaciones bancarias?']},
+ {title:'Gestión fiscal',questions:['¿Tiene identificadas las obligaciones tributarias aplicables a su empresa y sus fechas?','¿Revisa la documentación y los cálculos antes de presentar sus declaraciones?']},
+ {title:'Gestión financiera',questions:['¿Conoce el margen de sus principales productos o servicios?','¿Planifica sus entradas y salidas de efectivo para cubrir los próximos compromisos?']},
+ {title:'Control interno',questions:['¿Están definidos los responsables y las autorizaciones de compras, pagos y cobros?','¿Revisa diferencias de efectivo, inventarios o cuentas por cobrar según corresponda?']},
+ {title:'Tecnología y automatización',questions:['¿Sus registros y reportes se preparan sin copiar repetidamente los mismos datos?','¿Cuenta con controles de acceso y respaldos de la información empresarial?']}
+] as const;
+const choices=[{value:'2',label:'Sí, de forma habitual'},{value:'1',label:'Parcialmente'},{value:'0',label:'No'},{value:'u',label:'No sé / por confirmar'}];
+export default function BusinessCheck(){
+ return <section id="business-check" className="cph-section cph-check"><div className="cph-wrap">
+ <p className="cph-kicker">CONTAPROH BUSINESS CHECK</p><div className="cph-check-heading"><div><h2>¿Qué tan preparada está su empresa para crecer?</h2><p>Identifique prioridades en cinco áreas de gestión con una autoevaluación de diez preguntas.</p></div><div className="cph-check-facts"><strong>5 áreas · 10 preguntas</strong><span>Sin registro · Sin envío automático</span></div></div>
+ <div className="cph-check-shell"><aside className="cph-check-rail"><div><p className="cph-kicker">SU RUTA DE EVALUACIÓN</p><h3>Cinco áreas.<br/>Una visión empresarial.</h3></div><ol aria-label="Áreas de evaluación">{areas.map((area,i)=>{const Icon=[ClipboardCheck,FileText,BarChart3,ShieldCheck,Workflow][i];return <li key={area.title} data-area={i}><span><Icon size={19} strokeWidth={1.5} aria-hidden="true"/></span>{area.title}</li>})}</ol><div className="cph-check-privacy"><LockKeyhole size={18} aria-hidden="true"/><span>Sus respuestas permanecen en su navegador. No se solicitan datos personales.</span></div></aside><div className="cph-check-panel"><div className="cph-check-progress"><span id="check-progress-label" aria-live="polite">Área 1 de 5</span><progress id="check-progress" value={1} max={5} aria-label="Progreso de la evaluación"/></div>
+ <form id="business-check-form" autoComplete="off"><fieldset id="check-controls" disabled>
+ {areas.map((area,i)=><section className="cph-check-step" key={area.title} hidden={i!==0} data-step={i}>
+ <h3 tabIndex={-1}>{area.title}</h3><p className="cph-check-step-note">Seleccione la opción que mejor describe su situación actual.</p>
+ {area.questions.map((question,j)=><fieldset className="cph-check-question" key={question}><legend>{i*2+j+1}. {question}</legend><div className="cph-check-options">{choices.map(choice=><label key={choice.value}><input type="radio" name={'q'+(i*2+j)} value={choice.value}/><span>{choice.label}</span></label>)}</div></fieldset>)}
+ </section>)}
+ <p id="check-error" role="alert" className="cph-check-error"></p><div className="cph-check-actions"><button type="button" id="check-back" className="cph-button cph-check-secondary" disabled><span className="cph-button-label">Anterior</span></button><button type="button" id="check-next" className="cph-button cph-button-primary"><span className="cph-button-label">Siguiente →</span></button></div>
+ </fieldset></form>
+ <section id="check-results" hidden aria-labelledby="check-result-title"><p className="cph-kicker">SU AUTOEVALUACIÓN</p><h3 id="check-result-title" tabIndex={-1}>Sus prioridades de mejora</h3><p id="check-summary"></p><div id="check-area-results" className="cph-check-results"></div><div className="cph-check-next"><strong>Convierta sus prioridades en un plan de acción.</strong><p>Puede solicitar orientación profesional. El formulario solo preselecciona el servicio; no transmite sus respuestas.</p><a id="check-contact" className="cph-button cph-button-primary" href="../?servicio=03#contacto"><span className="cph-button-label">Conversar con CONTAPROH</span> ↗</a><button type="button" id="check-restart" className="cph-button cph-check-secondary"><span className="cph-button-label">Repetir evaluación</span></button></div></section>
+ <noscript><p>Habilite JavaScript para realizar la evaluación. No se requiere conexión a un servidor para calcular los resultados.</p></noscript>
+ </div></div><p className="cph-check-disclaimer">Instrumento orientativo de autoevaluación, no auditoría, certificación ni dictamen fiscal. Las respuestas permanecen en esta página y se pierden al cerrarla o recargarla; no se solicitan cifras ni datos personales. El resultado depende de la información declarada.</p>
+ </div></section>;
+}

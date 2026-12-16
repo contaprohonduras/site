@@ -1,0 +1,8 @@
+/* R10.5.5: floating trust panel; preserve all four values. */
+.cph-site:not(.cph-detail) .cph-trust{position:relative;z-index:1;background:transparent;border:0;margin-top:-32px;padding:0}
+.cph-site:not(.cph-detail) .cph-trust-grid{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #101d2e08,0 12px 28px #101d2e12;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-block:0;overflow:hidden}
+.cph-site:not(.cph-detail) .cph-trust-grid>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:24px clamp(16px,2.2vw,30px);min-width:0;border-right:1px solid var(--line);font-family:Poppins,Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(16px,1.5vw,21px);font-weight:600;line-height:1.35;color:var(--accent)}
+.cph-site:not(.cph-detail) .cph-trust-grid>div:last-child{border-right:0}
+.cph-site:not(.cph-detail) .cph-trust-grid svg{width:25px;height:25px}
+@media(max-width:800px){.cph-site:not(.cph-detail) .cph-trust{margin-top:-20px}.cph-site:not(.cph-detail) .cph-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cph-site:not(.cph-detail) .cph-trust-grid>div:nth-child(2){border-right:0}.cph-site:not(.cph-detail) .cph-trust-grid>div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:480px){.cph-site:not(.cph-detail) .cph-trust-grid>div{padding:18px 14px;gap:8px;font-size:14px}.cph-site:not(.cph-detail) .cph-trust-grid svg{width:21px;height:21px}}

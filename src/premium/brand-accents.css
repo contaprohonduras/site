@@ -1,0 +1,96 @@
+/* R11.1.6 — approved petroleum blue; narrowly scoped to the selected CTAs and footer mark. */
+.cph-site .cph-header .cph-links > .cph-button-primary,
+.cph-site .cph-contact .cph-form button.cph-button-primary{background:var(--petrol);color:#fff}
+.cph-site .cph-header .cph-links > .cph-button-primary:hover,
+.cph-site .cph-contact .cph-form button.cph-button-primary:hover{background:#123c50;color:#fff}
+.cph-site .cph-footer .cph-mark{background:var(--petrol);color:#fff}
+
+/* R11.1.12 — reversible pill-shaped CTA design trial, no color or behavior changes. */
+.cph-site .cph-header .cph-links > .cph-button-primary,
+.cph-site .cph-hero .cph-actions > .cph-button-light{border-radius:999px}
+
+/* R11.1.13 — taller pill CTAs; fixed colors, original motion restored. */
+.cph-site .cph-header .cph-links > .cph-button-primary{height:44px;min-height:44px;padding-block:9px}
+.cph-site .cph-hero .cph-actions > .cph-button-light{min-height:52px}
+.cph-site .cph-header .cph-links > .cph-button-primary:hover{background:var(--petrol);color:#fff}
+.cph-site .cph-hero .cph-actions > .cph-button-light{background:#f0a02e;color:var(--ink)}
+.cph-site .cph-hero .cph-actions > .cph-button-light:hover{background:#f0a02e;color:var(--ink)}
+
+/* R11.1.14 — extend the approved capsule treatment to the Business Check CTA. */
+.cph-site .cph-method .cph-check-feature .cph-feature-action{border-radius:999px;min-height:52px}
+.cph-site .cph-method .cph-check-feature .cph-feature-action:hover{background:var(--accent-light);color:var(--ink)}
+
+/* R11.1.19 — corporate navy surfaces; text and action colors remain independent. */
+.cph-site{--navy:#0c2540;--navy-secondary:#12365a}
+.cph-site .cph-hero{background-color:var(--navy);background-image:linear-gradient(120deg,var(--navy) 35%,var(--navy-secondary))}
+.cph-site .cph-detail-hero{background:linear-gradient(120deg,var(--navy) 35%,var(--navy-secondary))}
+.cph-site .cph-insights-hero,.cph-site .cph-lab-hero{background:radial-gradient(ellipse at 100% 0%,var(--navy-secondary) 0%,transparent 72%),var(--navy)}
+.cph-site .cph-method .cph-check-feature{background:radial-gradient(ellipse at 100% 0%,var(--navy-secondary) 0%,transparent 65%),var(--navy)}
+.cph-site .cph-contact,.cph-site .cph-insights-cta,.cph-site .cph-lab-cta,.cph-site .cph-fiscal-banner{background-color:var(--navy)}
+.cph-site .cph-tech-visual{background-color:var(--navy-secondary)}
+
+/* R11.1.20 — shared secondary text on navy; preserve headings and accent labels. */
+.cph-site{--on-dark:#d4e0ea}
+.cph-site .cph-hero-copy,.cph-site .cph-hero-note,
+.cph-site .cph-contact p:not(.cph-kicker),
+.cph-site .cph-insights-hero-grid>div>p:not(.cph-kicker),
+.cph-site .cph-lab-hero-grid>div>p:not(.cph-kicker),
+.cph-site .cph-insights-cta p:not(.cph-kicker),
+.cph-site .cph-lab-cta p:not(.cph-kicker),
+.cph-site .cph-method .cph-check-feature p:not(.cph-feature-kicker),
+.cph-site .cph-detail-hero p:not(.cph-kicker),
+.cph-site .cph-fiscal-banner p,
+.cph-site .cph-footer .cph-brand small,
+.cph-site .cph-footer-main>div,.cph-site .cph-footer-bottom{color:var(--on-dark)}
+
+/* R11.1.26 — footer mark uses the WhatsApp action hover color and motion. */
+.cph-site .cph-footer .cph-brand .cph-mark{transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base),background-color var(--motion-base)}
+@media(hover:hover) and (pointer:fine){
+.cph-site .cph-footer .cph-brand:hover .cph-mark{background:#123c50;transform:translateY(-2px);box-shadow:0 6px 16px #101d2e18}
+}
+
+@media(prefers-reduced-motion:reduce){.cph-site .cph-footer .cph-brand:hover .cph-mark{transform:none!important}}
+
+/* R11.1.28 — match the header mark to the footer mark. */
+.cph-site .cph-header .cph-brand .cph-mark{background:var(--petrol);color:#fff;transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base),background-color var(--motion-base)}
+@media(hover:hover) and (pointer:fine){
+.cph-site .cph-header .cph-brand:hover .cph-mark{background:#123c50;transform:translateY(-2px);box-shadow:0 6px 16px #101d2e18}
+}
+@media(prefers-reduced-motion:reduce){.cph-site .cph-header .cph-brand:hover .cph-mark{transform:none!important}}
+
+/* R11.1.44: extend approved home CTA styling to all secondary pages. */
+.cph-site.cph-detail .cph-button{border-radius:999px}
+.cph-site.cph-detail .cph-header .cph-detail-nav>.cph-button-primary{background:var(--petrol);color:#fff;height:44px;min-height:44px;padding-block:9px}
+.cph-site.cph-detail .cph-header .cph-detail-nav>.cph-button-primary:hover{background:var(--petrol);color:#fff}
+.cph-site.cph-detail .cph-button-light{background:#f0a02e;color:var(--ink);min-height:52px}
+.cph-site.cph-detail .cph-button-light:not(:disabled):hover{background:#f0a02e;color:var(--ink)}
+.cph-site.cph-detail .cph-button-primary:not(.cph-header .cph-button-primary){background:var(--petrol);color:#fff}
+.cph-site.cph-detail .cph-button-primary:not(.cph-header .cph-button-primary):not(:disabled):hover{background:#123c50;color:#fff}
+.cph-site.cph-detail .cph-lab[data-theme=dark] .cph-button-primary{background:var(--accent);color:#101d2e}
+.cph-site.cph-detail .cph-lab[data-theme=dark] .cph-button-primary:not(:disabled):hover{background:#b4eee3;color:#101d2e}
+
+/* R11.1.46: match home contact form. */
+.cph-site.cph-detail #contacto .cph-form button.cph-button-primary{background:var(--petrol);color:#fff;border-radius:var(--r1)}
+.cph-site.cph-detail #contacto .cph-form button.cph-button-primary:hover{background:#123c50;color:#fff}
+/* R11.1.51: shared translucent secondary-page hero panels. */
+.cph-site.cph-detail :is(.cph-insights-edition,.cph-lab-preview,.cph-show-figure,.cph-service-hero-panel){background:linear-gradient(145deg,#ffffff12,#ffffff05);border:1px solid #a8ddd244;border-radius:8px;min-width:0;box-shadow:0 8px 24px #07172318;transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
+@supports(backdrop-filter:blur(12px)){.cph-site.cph-detail :is(.cph-insights-edition,.cph-lab-preview,.cph-show-figure,.cph-service-hero-panel){backdrop-filter:blur(12px)}}
+.cph-site.cph-detail .cph-show-figure{padding:clamp(16px,2vw,24px) clamp(16px,2vw,24px) 48px}
+.cph-site.cph-detail .cph-show-float{bottom:8px}
+.cph-site.cph-detail .cph-service-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,75px);align-items:center}
+.cph-site.cph-detail .cph-service-hero-panel{display:flex;flex-direction:column;gap:20px;padding:clamp(24px,4vw,42px);color:#a8ddd2}
+.cph-site.cph-detail .cph-service-hero-panel strong{font-size:clamp(27px,3.3vw,46px);line-height:1.15;letter-spacing:-.04em;color:#fff;overflow-wrap:anywhere}
+.cph-site.cph-detail .cph-service-hero-panel ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;color:var(--on-dark)}
+.cph-site.cph-detail .cph-service-hero-panel li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.cph-site.cph-detail .cph-service-hero-panel li svg{flex:none;color:#a8ddd2;margin-top:2px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cph-site.cph-detail :is(.cph-insights-edition,.cph-lab-preview,.cph-show-figure,.cph-service-hero-panel):hover{transform:translateY(-4px);box-shadow:0 16px 38px #07172340}}
+@media(max-width:800px){.cph-site.cph-detail .cph-service-hero-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cph-site.cph-detail :is(.cph-insights-edition,.cph-lab-preview,.cph-show-figure,.cph-service-hero-panel){transition:none}}
+@media(forced-colors:active){.cph-site.cph-detail :is(.cph-insights-edition,.cph-lab-preview,.cph-show-figure,.cph-service-hero-panel){background:Canvas;color:CanvasText;border-color:CanvasText;backdrop-filter:none}.cph-site.cph-detail .cph-service-hero-panel strong{color:CanvasText}}
+
+/* R11.1.52: independent rotated backplate matching the contact form. */
+.cph-site.cph-detail .cph-layered-secondary{--cph-backplate:linear-gradient(125deg,rgba(168,221,210,.19),rgba(152,182,208,.12));--cph-backplate-border:rgba(209,239,235,.12);--cph-backplate-radius:12px}
+.cph-site.cph-detail .cph-layered-secondary> :is(.cph-insights-edition,.cph-lab-preview,.cph-show-figure,.cph-service-hero-panel){width:100%;position:relative}
+
+/* R11.1.54: Business Check CTA matches the diagnosis CTA. */
+.cph-site .cph-method .cph-check-feature .cph-feature-action,.cph-site .cph-method .cph-check-feature .cph-feature-action:hover{background:#f0a02e;color:var(--ink)}

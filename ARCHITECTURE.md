@@ -1,0 +1,2 @@
+# Arquitectura R4
+Mantener React/Vite/pnpm. Generación estática después de Vite: renderToString de portada (hidratación) y siete páginas HTML sin dependencia de JS. URL canónica provisional apex contaproh.com; enlaces relativos, un sitemap por URL sin fragmentos. GitHub Pages /docs como salida local, no publicar. Las páginas de recursos y herramientas contienen contenido orientativo y CSV, no calculadoras fiscales. Oferta y marca pendientes de aprobación. Vista multipágina mediante servidor local; el HTML autocontenido R3 se conserva como checkpoint.

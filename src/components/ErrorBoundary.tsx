@@ -36,7 +36,7 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetError }) => {
         </h1>
         
         <p className="text-gray-600 font-rubik mb-6">
-          Lo sentimos, ha ocurrido un error inesperado. Nuestro equipo ha sido notificado.
+          Lo sentimos, ha ocurrido un error inesperado. Puede intentar nuevamente o contactarnos si el problema persiste.
         </p>
 
         <div className="space-y-3 mb-6">
@@ -111,7 +111,7 @@ export class ErrorBoundary extends React.Component<
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log error to monitoring service in production
     if (!import.meta.env.DEV) {
-      console.error('Error caught by boundary:', error, errorInfo);
+      console.error('Error de renderizado en CONTAPROH.');
       // Here you could send to error tracking service like Sentry
       // logErrorToService(error, errorInfo);
     }

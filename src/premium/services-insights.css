@@ -1,0 +1,26 @@
+/* R10.5.1 — Services, visual pattern from CONTAPROH Insights */
+#servicios .cph-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+#servicios .cph-service{position:relative;overflow:hidden;min-width:0;background:white;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,30px);gap:0;transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
+#servicios .cph-service::before{height:2px;transition:transform var(--motion-base) var(--motion-ease)}
+#servicios .cph-service-top{gap:12px;margin-bottom:22px}
+#servicios .cph-service-top span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+#servicios .cph-service h3{font-size:clamp(23px,2.4vw,29px);margin:0 0 12px;letter-spacing:-.035em}
+#servicios .cph-service>p{font-size:15px;line-height:1.65;margin:0 0 12px}
+#servicios .cph-service .cph-service-hook{font-size:15px;font-weight:700;color:var(--ink)}
+#servicios .cph-service ul{font-size:14px;line-height:1.5;margin:4px 0 22px;gap:8px}
+#servicios .cph-service a{width:100%;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+#servicios .cph-service a svg{flex:none}
+#servicios .cph-service:focus-within{border-color:var(--line);box-shadow:0 12px 30px #101d2e12}
+#servicios .cph-service:focus-within::before{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+ #servicios .cph-service:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 12px 30px #101d2e12}
+ #servicios .cph-service:hover .cph-service-top svg{transform:none}
+ #servicios .cph-service:hover::before{transform:scaleX(1)}
+}
+@media(max-width:800px){#servicios .cph-services{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#servicios .cph-service,#servicios .cph-service::before{transition:none}}
+
+/* R10.5.4 — unified services introduction */
+#servicios .cph-section-title,.cph-method .cph-section-title{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:32px;text-align:left}
+#servicios .cph-section-title h2,.cph-method .cph-section-title h2{max-width:100%;text-wrap:pretty}
+#servicios .cph-section-title>p,.cph-method .cph-section-title>p{max-width:66ch;line-height:1.65;margin:0}

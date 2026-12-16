@@ -1,0 +1,28 @@
+/* R10.0 — methodology only. Approved sections are not restyled. */
+.cph-method .cph-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0;padding:0;list-style:none}
+.cph-method .cph-journey-step{position:relative;min-width:0}
+.cph-method .cph-journey-rail{position:relative;display:flex;align-items:center;margin-bottom:22px}
+.cph-method .cph-journey-number{display:grid;place-items:center;width:54px;height:54px;flex:none;background:var(--petrol);color:#fff;border-radius:50%;font-size:15px;font-weight:750;letter-spacing:.06em;transition:background var(--motion-base),transform var(--motion-base) var(--motion-ease)}
+.cph-method .cph-journey-step:not(:last-child) .cph-journey-rail::after{content:"";position:absolute;left:70px;right:-16px;height:2px;background:#c7d8d4}
+.cph-method .cph-journey-step:not(:last-child) .cph-journey-rail::before{content:"";position:absolute;left:70px;right:-16px;height:2px;background:var(--accent);z-index:1;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-slow) var(--motion-ease)}
+.cph-method .cph-journey-body{padding:8px 12px 12px 0}
+.cph-method .cph-journey-icon{display:block;color:var(--accent);margin-bottom:14px;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-method .cph-journey-body h3{font-size:26px;letter-spacing:-.035em;margin:0 0 10px}
+.cph-method .cph-journey-body p{font-size:15px;color:var(--muted);max-width:33ch}
+.cph-method .cph-check-feature{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;margin-top:36px;padding:clamp(24px,4vw,40px);border-radius:8px;background:radial-gradient(ellipse at 100% 0%,#164a63 0%,transparent 65%),#101d2e;color:#fff;transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base)}
+.cph-method .cph-check-feature .cph-feature-kicker{font-size:11px;letter-spacing:.12em;color:#a8ddd2;font-weight:750;margin-bottom:12px}
+.cph-method .cph-check-feature h3{font-size:clamp(22px,2.5vw,32px);line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}
+.cph-method .cph-check-feature p{font-size:14px;color:#d0dbe2;max-width:60ch}
+.cph-method .cph-check-feature .cph-feature-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:12px;color:#a8ddd2}
+.cph-method .cph-feature-meta span{display:inline-flex;align-items:center;gap:6px}
+.cph-method .cph-check-feature .cph-feature-action{background:#a8ddd2;color:#101d2e!important;white-space:nowrap}
+.cph-method .cph-check-feature .cph-feature-action:focus-visible{outline-color:#a8ddd2}
+@media(hover:hover) and (pointer:fine){
+.cph-method .cph-journey-step:hover .cph-journey-number{background:var(--accent);transform:translateY(-2px)}
+.cph-method .cph-journey-step:hover .cph-journey-icon{transform:translateY(-3px)}
+.cph-method .cph-journey-step:hover .cph-journey-rail::before{transform:scaleX(1)}
+.cph-method .cph-check-feature:hover{transform:translateY(-4px);box-shadow:0 14px 30px #101d2e20}
+}
+@media(max-width:800px){.cph-method .cph-journey{grid-template-columns:1fr;gap:24px}.cph-method .cph-journey-step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:20px}.cph-method .cph-journey-rail{align-items:flex-start;margin:0}.cph-method .cph-journey-step:not(:last-child) .cph-journey-rail::after,.cph-method .cph-journey-step:not(:last-child) .cph-journey-rail::before{left:26px;right:auto;top:66px;bottom:-12px;width:2px;height:auto;transform-origin:top}.cph-method .cph-journey-step:not(:last-child) .cph-journey-rail::before{transform:scaleY(0)}.cph-method .cph-journey-step:hover .cph-journey-rail::before{transform:scaleY(1)}.cph-method .cph-journey-body{padding:0}.cph-method .cph-journey-body p{max-width:none}.cph-method .cph-check-feature{grid-template-columns:1fr;gap:20px}.cph-method .cph-feature-action{justify-self:start;white-space:normal!important;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.cph-method .cph-journey-step:hover .cph-journey-number,.cph-method .cph-journey-step:hover .cph-journey-icon,.cph-method .cph-check-feature:hover{transform:none!important}}
+@media(forced-colors:active){.cph-method .cph-journey-number{border:1px solid CanvasText}.cph-method .cph-journey-rail::after,.cph-method .cph-journey-rail::before{background:CanvasText}.cph-method .cph-check-feature{border:1px solid CanvasText}}

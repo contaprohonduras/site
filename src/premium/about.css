@@ -1,0 +1,90 @@
+/* R10.1 — institutional identity. */
+.cph-about .cph-about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,7vw,90px);align-items:center}
+.cph-about .cph-about-identity{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-width:0;aspect-ratio:1.08/1;padding:clamp(20px,3vw,32px);border-radius:8px;background:radial-gradient(ellipse at 90% 0%,#22546a 0%,transparent 68%),#101d2e;color:#fff;transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base)}
+.cph-about .cph-about-identity::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.cph-about .cph-about-edition{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;font-weight:650;color:#a8ddd2}
+.cph-about .cph-about-brand{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cph-about .cph-about-monogram{display:grid;place-items:center;width:clamp(82px,10vw,132px);aspect-ratio:1;border:1px solid #a8ddd270;border-radius:6px;background:#ffffff0a;color:#a8ddd2;font-size:clamp(32px,4vw,54px);font-weight:800;letter-spacing:-.06em;transition:transform var(--motion-base) var(--motion-ease),background var(--motion-base)}
+.cph-about .cph-about-brand strong{font-size:clamp(25px,3.4vw,44px);letter-spacing:-.045em;font-weight:800;line-height:1.1}
+.cph-about .cph-about-brand p{font-size:clamp(11px,1.2vw,15px);color:#d0dbe2}
+.cph-about .cph-about-brand i{display:block;width:48px;height:2px;background:var(--gold);margin-top:8px;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-about .cph-about-signature{text-align:center;font-size:clamp(8px,.9vw,11px);font-weight:650;letter-spacing:.11em;color:#a8ddd2}
+.cph-about .cph-about-signature span{color:#fff;padding:0 3px}
+.cph-about .cph-about-copy h2{margin-bottom:24px}
+.cph-about .cph-about-copy>p:not(.cph-kicker){font-size:17px;color:var(--muted);max-width:60ch;margin-bottom:18px}
+.cph-about .cph-about-action{margin-top:10px;max-width:100%}
+.cph-about .cph-about-action .cph-motion-label{position:relative;min-width:0}
+.cph-about .cph-about-action .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-about .cph-about-action:focus-visible .cph-motion-label::after{transform:scaleX(1)}
+.cph-about .cph-about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
+.cph-about .cph-about-values article{display:flex;gap:14px;align-items:flex-start;min-width:0;cursor:default}
+.cph-about .cph-about-values svg{color:var(--accent);flex-shrink:0;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-about .cph-about-values h3{font-size:16px;margin:0 0 7px;font-weight:700}
+.cph-about .cph-about-values p{font-size:14px;color:var(--muted)}
+@media(hover:hover) and (pointer:fine){.cph-about .cph-about-identity:hover{transform:translateY(-4px);box-shadow:0 16px 38px #07172330}.cph-about .cph-about-identity:hover .cph-about-monogram{transform:translateY(-3px);background:#ffffff14}.cph-about .cph-about-identity:hover .cph-about-brand i{transform:scaleX(1.2)}.cph-about .cph-about-action:hover .cph-motion-label::after{transform:scaleX(1)}.cph-about .cph-about-values article:hover svg{transform:translateY(-3px) scale(1.06)}}
+@media(max-width:800px){.cph-about .cph-about-grid{grid-template-columns:1fr;gap:28px}.cph-about .cph-about-identity{aspect-ratio:4/3;max-width:560px;min-height:245px;justify-self:center}.cph-about .cph-about-values{grid-template-columns:1fr;gap:22px;margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.cph-about .cph-about-identity:hover,.cph-about .cph-about-identity:hover .cph-about-monogram,.cph-about .cph-about-identity:hover .cph-about-brand i,.cph-about .cph-about-values article:hover svg{transform:none!important}}
+@media(forced-colors:active){.cph-about .cph-about-identity,.cph-about .cph-about-monogram{border:1px solid CanvasText}.cph-about .cph-about-action .cph-motion-label::after{background:LinkText}}
+
+/* R10.1.2: stretch the visual to its grid row when text is taller; retain intrinsic ratio and mobile layout. */
+@media(min-width:801px){.cph-about .cph-about-identity{align-self:stretch;height:auto}}
+
+/* R10.5.6: left-aligned institutional copy and ERP-inspired paragraph. */
+.cph-about .cph-about-copy>p.cph-about-highlight{background:var(--paper);border-left:3px solid var(--accent);padding:16px 20px;max-width:100%;margin-bottom:18px}
+
+/* R11.1.2 — institutional copy, inherited editorial card system. */
+.cph-about .cph-about-purpose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.cph-about .cph-about-purpose article{position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--cph-editorial-card-radius);padding:clamp(20px,3vw,30px);background:var(--white);transition:box-shadow var(--motion-base) var(--motion-ease)}
+.cph-about .cph-about-purpose article::before{content:"";position:absolute;inset:0 0 auto;height:var(--cph-editorial-line);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-about .cph-about-purpose h3{font-size:var(--cph-card-title);letter-spacing:-.035em;margin:12px 0;line-height:1.25}
+.cph-about .cph-about-purpose article>p:not(.cph-kicker){font-size:15px;line-height:1.65;color:var(--muted)}
+.cph-about .cph-about-principles{margin-top:28px}
+.cph-about .cph-about-principles ul{display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;margin:12px 0 0;padding:0}
+.cph-about .cph-about-principles li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.cph-about .cph-about-principles svg{color:var(--accent);flex:none}
+@media(hover:hover) and (pointer:fine){.cph-about .cph-about-purpose article:hover{box-shadow:var(--cph-editorial-card-shadow)}.cph-about .cph-about-purpose article:hover::before{transform:scaleX(1)}}
+@media(max-width:800px){.cph-about .cph-about-purpose{grid-template-columns:1fr;gap:16px;margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.cph-about .cph-about-purpose article,.cph-about .cph-about-purpose article::before{transition:none}}
+
+/* R11.1.32: centered values without card styling; retain mission and vision lift. */
+.cph-about .cph-about-principles{text-align:center}
+.cph-about .cph-about-principles .cph-kicker{letter-spacing:.18em}
+.cph-about .cph-about-principles ul{justify-content:center;margin-top:24px;gap:12px 32px}
+.cph-about .cph-about-principles li{font-weight:400}
+.cph-about .cph-about-purpose article{transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cph-about .cph-about-purpose article:hover{transform:translateY(-4px);box-shadow:var(--cph-editorial-card-shadow)}}
+@media(prefers-reduced-motion:reduce){.cph-about .cph-about-purpose article{transition:none}}
+
+/* R11.1.33: separate institutional purpose from the about introduction. */
+.cph-about .cph-about-purpose{margin-top:clamp(64px,6vw,96px)}
+@media(max-width:800px){.cph-about .cph-about-purpose{margin-top:48px}}
+
+/* R11.1.34: values replace the professional approach row visually. */
+.cph-about .cph-about-principles{margin-top:40px;border-top:1px solid var(--line);padding-top:28px;text-align:center}
+.cph-about .cph-about-principles ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 24px;align-items:center;margin-top:24px}
+.cph-about .cph-about-principles li{justify-content:center;font-size:16px;font-weight:700;gap:12px}
+.cph-about .cph-about-principles li svg{width:24px;height:24px;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-about .cph-about-values{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cph-about .cph-about-principles li:hover svg{transform:translateY(-3px) scale(1.06)}}
+@media(max-width:800px){.cph-about .cph-about-principles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.cph-about .cph-about-principles li:last-child{grid-column:1/-1}.cph-about .cph-about-principles li{font-size:15px}}
+
+/* R11.1.36: reuse the floating trust panel visual language for five values. */
+.cph-about .cph-about-principles{border-top:0;padding-top:0}
+.cph-about .cph-about-principles ul{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px #101d2e08,0 12px 28px #101d2e12;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;overflow:hidden;text-align:left;align-items:stretch}
+.cph-about .cph-about-principles li{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:24px clamp(16px,2.2vw,30px);min-width:0;border-right:1px solid var(--line);font-family:Poppins,Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(16px,1.5vw,21px);font-weight:600;line-height:1.35;color:var(--accent)}
+.cph-about .cph-about-principles li:last-child{border-right:0}
+.cph-about .cph-about-principles li svg{width:25px;height:25px}
+@media(max-width:800px){.cph-about .cph-about-principles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.cph-about .cph-about-principles li:nth-child(2n){border-right:0}.cph-about .cph-about-principles li:nth-child(-n+4){border-bottom:1px solid var(--line)}.cph-about .cph-about-principles li:last-child{grid-column:1/-1}}
+@media(max-width:480px){.cph-about .cph-about-principles li{padding:18px 14px;gap:8px;font-size:14px}.cph-about .cph-about-principles li svg{width:21px;height:21px}}
+
+/* R11.1.37: hide the institutional values block, preserving mission and vision. */
+.cph-about .cph-about-principles{display:none}
+
+/* R11.1.38 */ @media(min-width:801px){.cph-about .cph-about-grid>.cph-layered-about{order:-1}}
+
+/* R11.1.41: match the editorial card lift on the three hero metrics. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cph-site .cph-metrics>div:hover{transform:translateY(-4px);box-shadow:var(--cph-editorial-card-shadow)}}
+
+/* R11.1.42: neutral perimeter and thin top accent on hero metrics. */
+.cph-site .cph-metrics>div::before{height:var(--cph-editorial-line)}
+@media(hover:hover) and (pointer:fine){.cph-site .cph-metrics>div:hover{border-color:var(--line)}}

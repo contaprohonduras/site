@@ -1,0 +1,147 @@
+/* CONTAPROH Executive Motion UI — R9. Additive, no runtime dependencies. */
+:root{--motion-fast:150ms;--motion-base:250ms;--motion-slow:350ms;--motion-ease:cubic-bezier(.2,.75,.25,1);--glass-light:rgba(255,255,255,.92);--shadow-hover:0 14px 36px rgba(16,29,46,.09)}
+.cph-header{background:#fff;transition:background var(--motion-base),box-shadow var(--motion-base);box-shadow:0 3px 18px #101d2e08}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+.cph-header{background:var(--glass-light);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.cph-illustration{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.cph-hero{background-image:radial-gradient(ellipse at 92% 12%,rgba(80,157,151,.25),transparent 47%),radial-gradient(ellipse at 62% 100%,rgba(0,110,101,.14),transparent 53%),linear-gradient(120deg,#101d2e 32%,#164a63)}
+.cph-illustration{border-color:#ffffff80;box-shadow:0 22px 58px #07172355,inset 0 1px 0 #ffffffa0}
+.cph-illustration-top{background:linear-gradient(90deg,#e7efeb,#f4f8f6)}
+.cph-metrics>div{background:linear-gradient(145deg,#fff,#f1f5f2)}
+.cph-hero h1 span{color:#a8ddd2}
+.cph-links>a:not(.cph-button),.cph-detail-nav>a:not(.cph-button),.cph-footer-main>div>a,.cph-footer-bottom>a{position:relative}
+.cph-links>a:not(.cph-button)::after,.cph-detail-nav>a:not(.cph-button)::after,.cph-footer-main>div>a::after,.cph-footer-bottom>a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-links>a:focus-visible::after,.cph-detail-nav>a:focus-visible::after,.cph-footer-main>div>a:focus-visible::after,.cph-footer-bottom>a:focus-visible::after{transform:scaleX(1)}
+.cph-button,.cph-service,.cph-related a,.cph-detail-card,.cph-tool,.cph-check-options label{transition:transform var(--motion-base) var(--motion-ease),border-color var(--motion-base),box-shadow var(--motion-base),background-color var(--motion-base),color var(--motion-base)}
+.cph-service{position:relative;overflow:hidden}
+.cph-service::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-slow) var(--motion-ease)}
+.cph-service:focus-within{border-color:var(--accent);box-shadow:var(--shadow-hover)}
+.cph-service:focus-within::before{transform:scaleX(1)}
+.cph-service-top svg,.cph-service-action svg,.cph-button svg,.cph-text-link svg{transition:transform var(--motion-base) var(--motion-ease)}
+.cph-form input,.cph-form select,.cph-form textarea,.cph-tool-form input,.cph-tool-form select{transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.cph-form :is(input,select,textarea):focus,.cph-tool-form :is(input,select):focus{border-color:var(--accent);box-shadow:0 0 0 3px #006e651c}
+.cph-check-options label:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.cph-check-options label:has(input:checked){box-shadow:inset 3px 0 var(--accent)}
+.cph-check-step:not([hidden]),#check-results:not([hidden]){animation:cph-step-enter var(--motion-slow) var(--motion-ease) both}
+@keyframes cph-step-enter{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.cph-result-visual{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.cph-result-visual>strong{font-size:13px}
+.cph-result-track{display:grid;gap:5px;min-width:0}
+.cph-result-track label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.cph-result-track progress{appearance:none;width:100%;height:8px;border:0;border-radius:4px;background:#dce4e2;overflow:hidden;accent-color:var(--accent)}
+.cph-result-track progress::-webkit-progress-bar{background:#dce4e2}
+.cph-result-track progress::-webkit-progress-value{background:var(--accent)}
+.cph-result-track progress::-moz-progress-bar{background:var(--accent)}
+.cph-result-track[data-tone=cost] progress::-webkit-progress-value{background:#795614}
+.cph-result-track[data-tone=cost] progress::-moz-progress-bar{background:#795614}
+.cph-check-result progress{appearance:none;width:100%;max-width:360px;height:7px;border:0;border-radius:4px;overflow:hidden;background:#dce4e2;accent-color:var(--accent)}
+.cph-check-result progress::-webkit-progress-bar{background:#dce4e2}
+.cph-check-result progress::-webkit-progress-value{background:var(--accent)}
+.cph-check-result progress::-moz-progress-bar{background:var(--accent)}
+.cph-result-visual,.cph-check-results{animation:cph-step-enter var(--motion-base) var(--motion-ease) both}
+@media(hover:hover) and (pointer:fine){
+.cph-links>a:not(.cph-button):hover::after,.cph-detail-nav>a:not(.cph-button):hover::after,.cph-footer-main>div>a:hover::after,.cph-footer-bottom>a:hover::after{transform:scaleX(1)}
+.cph-service:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow-hover)}
+.cph-service:hover::before{transform:scaleX(1)}
+.cph-service:hover .cph-service-top svg{transform:translateY(-3px)}
+.cph-service-action:hover svg,.cph-button:hover svg,.cph-text-link:hover svg{transform:translate(2px,-2px)}
+.cph-button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 16px #101d2e18}
+.cph-related a:hover,.cph-detail-card:hover{border-color:var(--accent);box-shadow:0 8px 24px #101d2e0b}
+.cph-check-options label:hover{border-color:var(--accent);background:#f2f7f5}
+}
+@media(prefers-reduced-motion:reduce){.cph-site *, .cph-site *::before,.cph-site *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.cph-service:hover,.cph-button:hover,.cph-service:hover .cph-service-top svg,.cph-service-action:hover svg,.cph-button:hover svg,.cph-text-link:hover svg{transform:none!important}}
+@media(forced-colors:active){.cph-header,.cph-illustration{backdrop-filter:none;background:Canvas}.cph-check-options label:has(input:checked){outline:2px solid Highlight}.cph-result-track progress,.cph-check-result progress{appearance:auto}}
+
+/* R9.1: shared navigation microinteraction, adapted to dark footer */
+.cph-footer-main>div>a,.cph-footer-bottom>a{transition:color var(--motion-base) var(--motion-ease)}
+.cph-footer-main>div>a::after,.cph-footer-bottom>a::after{background:#a8ddd2}
+.cph-footer-main>div>a:focus-visible,.cph-footer-bottom>a:focus-visible{color:#fff}
+@media(hover:hover) and (pointer:fine){.cph-footer-main>div>a:hover,.cph-footer-bottom>a:hover{color:#fff}}
+@media(forced-colors:active){.cph-footer-main>div>a::after,.cph-footer-bottom>a::after{background:LinkText}}
+@media(prefers-reduced-motion:reduce){.cph-footer-main>div>a,.cph-footer-bottom>a{transition:none!important}}
+
+/* R9.2: local underline, existing link semantics; informational trust strip stays noninteractive */
+.cph-service-action .cph-motion-label,.cph-contact-link .cph-motion-label{position:relative;min-width:0;max-width:100%}
+.cph-service-action .cph-motion-label::after,.cph-contact-link .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-contact-link{width:fit-content;max-width:100%;transition:color var(--motion-base) var(--motion-ease)}
+.cph-contact-link .cph-motion-label::after{background:var(--accent-light)}
+.cph-service-action:focus-visible .cph-motion-label::after,.cph-contact-link:focus-visible .cph-motion-label::after{transform:scaleX(1)}
+.cph-contact-link:focus-visible{color:var(--accent-light)}
+.cph-contact-link svg,.cph-trust-grid>div svg,.cph-trust-grid>div span{transition:transform var(--motion-base) var(--motion-ease),color var(--motion-base)}
+.cph-trust-grid>div{cursor:default}
+@media(hover:hover) and (pointer:fine){
+.cph-service-action:hover .cph-motion-label::after,.cph-contact-link:hover .cph-motion-label::after{transform:scaleX(1)}
+.cph-contact-link:hover{color:var(--accent-light)}
+.cph-contact-link:hover svg{transform:translateY(-2px)}
+.cph-trust-grid>div:hover svg{transform:translateY(-3px) scale(1.08);color:var(--petrol)}
+.cph-trust-grid>div:hover span{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+.cph-contact-link:hover svg,.cph-trust-grid>div:hover svg,.cph-trust-grid>div:hover span{transform:none!important}
+}
+@media(forced-colors:active){.cph-service-action .cph-motion-label::after,.cph-contact-link .cph-motion-label::after{background:LinkText}}
+
+/* R9.3 visual trial: conceptual dashboard and button text underline */
+.cph-metrics>div{transition:transform var(--motion-base) var(--motion-ease),border-color var(--motion-base),background var(--motion-base),box-shadow var(--motion-base);cursor:default}
+.cph-metrics>div>span{transform-origin:left;animation:cph-meter-enter 550ms var(--motion-ease) both}
+.cph-chart svg .cph-bar-value{transform-box:fill-box;transform-origin:center bottom;transition:filter var(--motion-base),opacity var(--motion-base);animation:cph-chart-enter 650ms var(--motion-ease) both;cursor:default}
+@keyframes cph-meter-enter{from{transform:scaleX(.15);opacity:.65}to{transform:scaleX(1);opacity:1}}
+@keyframes cph-chart-enter{from{transform:scaleY(.15);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.cph-button-label{position:relative;display:inline-block;min-width:0;max-width:100%}
+.cph-button-label::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-button:not(:disabled):focus-visible .cph-button-label::after{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+.cph-metrics>div:hover{transform:translateY(-3px);border-color:var(--accent);background:#fff;box-shadow:0 5px 14px #101d2e12}
+.cph-chart svg .cph-bar-value:hover{filter:brightness(.85) saturate(1.2)}
+.cph-button:not(:disabled):hover .cph-button-label::after{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){
+.cph-metrics>div:hover{transform:none!important}
+}
+@media(forced-colors:active){.cph-button-label::after{background:currentColor}}
+
+/* R9.4 — shared two-pixel top accent and individually animated chart bars. */
+.cph-metrics>div{position:relative;overflow:hidden}
+.cph-metrics>div::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-chart-bar{cursor:default}
+.cph-chart svg .cph-bar-hit{pointer-events:all}
+.cph-chart svg .cph-bar-value{pointer-events:none;translate:0 0;transition:translate var(--motion-base) var(--motion-ease),filter var(--motion-base),opacity var(--motion-base)}
+@media(hover:hover) and (pointer:fine){
+.cph-metrics>div:hover::before{transform:scaleX(1)}
+.cph-chart-bar:hover .cph-bar-value{translate:0 -4px;filter:brightness(.85) saturate(1.2)}
+}
+@media(prefers-reduced-motion:reduce){.cph-chart-bar:hover .cph-bar-value{translate:0 0!important}}
+@media(forced-colors:active){.cph-metrics>div::before{background:CanvasText}}
+
+/* R9.5 — coherent large-panel motion; no changes to form mechanics. */
+.cph-tech-visual{width:100%;max-width:none;min-width:0;min-height:0;aspect-ratio:1.08/1;justify-self:stretch;border:1px solid transparent}
+.cph-tech-visual,.cph-illustration,.cph-form{transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base),border-color var(--motion-base)}
+.cph-form{position:relative;min-width:0;border:1px solid transparent}
+.cph-illustration{position:relative}
+.cph-tech-visual>svg,.cph-tech-lines i{transition:transform var(--motion-base) var(--motion-ease)}
+.cph-form:focus-within{border-color:var(--accent);box-shadow:0 12px 30px #07172338}
+@media(hover:hover) and (pointer:fine){
+.cph-tech-visual:hover,.cph-illustration:hover,.cph-form:hover:not(:focus-within){transform:translateY(-4px);box-shadow:0 16px 38px #07172330}
+.cph-tech-visual:hover>svg{transform:translateY(-4px)}
+.cph-tech-visual:hover .cph-tech-lines i{transform:scaleX(1.12)}
+}
+@media(max-width:800px){.cph-tech-visual{max-width:560px;min-height:220px;aspect-ratio:4/3;justify-self:center}}
+@media(prefers-reduced-motion:reduce){.cph-tech-visual:hover,.cph-illustration:hover,.cph-form:hover:not(:focus-within),.cph-tech-visual:hover>svg,.cph-tech-visual:hover .cph-tech-lines i{transform:none!important}}
+
+/* R9.6: compact technology panel, no animated top accent on large panels. */
+
+/* R9.7: full-column near-square technology panel, matching the visual proportions of hero and contact. */
+
+/* R9.8: technology CTA uses the shared text underline without changing its destination. */
+.cph-tech .cph-text-link .cph-motion-label{position:relative;min-width:0;max-width:100%}
+.cph-tech .cph-text-link .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-tech .cph-text-link:focus-visible .cph-motion-label::after{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){.cph-tech .cph-text-link:hover .cph-motion-label::after{transform:scaleX(1)}}
+@media(forced-colors:active){.cph-tech .cph-text-link .cph-motion-label::after{background:LinkText}}
+
+/* R9.12: original typographic arrow, only the glyph is enlarged. */
+.cph-back-top .cph-top-arrow{font-size:16px;line-height:1;vertical-align:baseline}
+
+/* R10.1.2: stretch the visual to its grid row when text is taller; retain intrinsic ratio and mobile layout. */
+@media(min-width:801px){.cph-tech .cph-tech-visual{align-self:stretch;height:auto}}

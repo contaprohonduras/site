@@ -1,0 +1,39 @@
+/* R10.6 — shared visual language from the approved Insights/Services pattern. */
+.cph-site{
+ --cph-editorial-card-radius:6px;
+ --cph-editorial-card-shadow:0 12px 30px #101d2e12;
+ --cph-editorial-line:2px;
+ --cph-card-title:clamp(23px,2.4vw,29px);
+ --cph-icon-surface:#dff0ec;
+}
+/* Keep the approved hierarchy; dark sections retain their own light accent. */
+.cph-site .cph-kicker{font-family:var(--font-body);font-size:11px;font-weight:750;letter-spacing:.15em;line-height:1.5}
+.cph-site .cph-contact p.cph-kicker{font-size:11px;color:var(--accent-light)}
+/* Match the approved Services introduction on the specialized pages. */
+.cph-site :is(#guias,#laboratorio,#modulos) .cph-section-title{display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:left;margin-bottom:32px}
+.cph-site :is(#guias,#laboratorio,#modulos) .cph-section-title>p{max-width:66ch;line-height:1.65;margin:0}
+/* Reusable editorial card treatment, not applied to financial panels or methodology. */
+.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card){position:relative;overflow:hidden;border-radius:var(--cph-editorial-card-radius);border:1px solid var(--line);background:var(--white);box-shadow:none;transition:box-shadow var(--motion-base) var(--motion-ease)}
+.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card)::before{content:"";position:absolute;inset:0 0 auto;height:var(--cph-editorial-line);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-site :is(.cph-insights-card,.cph-lab-card) h3{font-size:var(--cph-card-title);letter-spacing:-.035em}
+.cph-site .cph-show-module-head>span{background:var(--cph-icon-surface);color:var(--accent)}
+.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card):focus-within{box-shadow:var(--cph-editorial-card-shadow)}
+.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card):focus-within::before{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){
+ .cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card):hover{box-shadow:var(--cph-editorial-card-shadow);transform:none;border-color:var(--line)}
+ .cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card):hover::before{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card),.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card)::before{transition:none}}
+@media(forced-colors:active){.cph-site :is(.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card)::before{background:CanvasText}}
+
+/* R11.1.45: guide cards match the approved four-pixel editorial lift. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.cph-site .cph-insights-card{transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
+.cph-site .cph-insights-card:hover{transform:translateY(-4px);box-shadow:var(--cph-editorial-card-shadow);border-color:var(--line)}
+}
+
+/* R11.1.47: tool cards match the approved four-pixel editorial lift. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.cph-site .cph-lab-card{transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) var(--motion-ease)}
+.cph-site .cph-lab-card:hover{transform:translateY(-4px);box-shadow:var(--cph-editorial-card-shadow);border-color:var(--line)}
+}

@@ -1,0 +1,8 @@
+:root {
+  --ink:#101d2e; --petrol:#164a63; --accent:#006e65; --accent-light:#a8ddd2;
+  --paper:#f6f5f1; --white:#fff; --muted:#52616d; --line:#dce4e2;
+  --gold:#b49a65; --on-dark:#d0dbe2; --focus:#164a63; --focus-dark:#d59b42;
+  --font-body:Inter,"Segoe UI",Arial,sans-serif; --font-head:Manrope,Inter,"Segoe UI",Arial,sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r1:4px; --r2:8px; --r3:12px; --max:1220px;
+}
