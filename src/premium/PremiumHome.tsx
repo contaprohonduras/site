@@ -69,7 +69,7 @@ function Header() {
     const key = (event: KeyboardEvent) => { if(event.key==='Escape'){ setOpen(false); toggle.current?.focus(); } };
     window.addEventListener('keydown',key); return () => window.removeEventListener('keydown',key);
   },[open]);
-  return <header className="cph-header" ref={header}><div className="cph-wrap cph-nav"><Brand/><button ref={toggle} type="button" className="cph-menu" aria-label={open?'Cerrar menú':'Abrir menú'} aria-controls="cph-navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav id="cph-navigation" aria-label="Principal" className={open?'cph-links is-open':'cph-links'}>{nav.map(item=><a key={item.id} href={'#'+item.id} aria-current={activeSection===item.id?'location':undefined} onClick={()=>setOpen(false)}>{item.label}</a>)}<a className="cph-button cph-button-primary" href="#contacto" aria-current={activeSection==='contacto'?'location':undefined} onClick={()=>setOpen(false)}><span className="cph-button-label">Hablemos</span> <ArrowUpRight size={16}/></a></nav></div></header>;
+  return <header className="cph-header" ref={header}><div className="cph-wrap cph-nav"><Brand/><button ref={toggle} type="button" className="cph-menu" aria-label={open?'Cerrar menú':'Abrir menú'} aria-controls="cph-navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav id="cph-navigation" aria-label="Principal" className={open?'cph-links is-open':'cph-links'}>{nav.map(item=><a key={item.id} href={'#'+item.id} aria-current={activeSection===item.id?'location':undefined} onClick={()=>setOpen(false)}><span className="cph-nav-label">{item.label}</span></a>)}<a className="cph-button cph-button-primary" href="#contacto" aria-current={activeSection==='contacto'?'location':undefined} onClick={()=>setOpen(false)}><span className="cph-button-label">Hablemos</span> <ArrowUpRight size={16}/></a></nav></div></header>;
 }
 function FinancialIllustration() {
   return <div className="cph-illustration" role="img" aria-label="Ilustración conceptual de un panel de gestión con indicadores contables, fiscales y financieros, sin datos de clientes.">
@@ -133,7 +133,7 @@ export default function PremiumHome(){
   useEffect(() => {
     let active = true;
     let dispose: (() => void) | undefined;
-    const moduleUrl = new URL('motion/interface.mjs', document.baseURI).href;
+    const moduleUrl = new URL('motion/interface.mjs?v=2', document.baseURI).href;
     void import(/* @vite-ignore */ moduleUrl).then(({ initAdaptiveMotion }) => {
       if (active) dispose = initAdaptiveMotion(document.querySelector('.cph-site'));
     }).catch(() => { /* Motion is optional; content stays visible. */ });

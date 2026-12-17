@@ -117,3 +117,77 @@
 /* Shared link underline token; does not affect card top accents. */
 .cph-site { --cph-link-line: 1px; --cph-link-line-opacity: 1; --cph-link-gap: -2px; --cph-brand-link-gap: 2px; }
 .cph-site .cph-footer .cph-brand strong::after { background: #a8ddd2; }
+
+/* Mobile Motion R2: visible touch motion; desktop unchanged. */
+@keyframes cph-mobile-reveal {
+  from { opacity: .28; translate: var(--cph-reveal-from-x, 0px) var(--cph-reveal-from-y, 28px); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes cph-mobile-menu-enter {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cph-mobile-card-lift {
+  from { opacity: .3; translate: 0 28px; box-shadow: 0 2px 6px #101d2e08; }
+  to { opacity: 1; translate: 0 0; box-shadow: 0 12px 30px #101d2e1c; }
+}
+@media (max-width: 800px), (hover: none) and (pointer: coarse) {
+  .cph-site {
+    --cph-enter-distance: 34px;
+    --cph-enter-time: 1050ms;
+    --cph-reveal-time: 820ms;
+    --cph-reveal-step: 90ms;
+    --cph-reveal-x: 24px;
+    --cph-reveal-y: 28px;
+  }
+  .cph-site :is(.cph-service,.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card,.cph-faq-item,.cph-about-purpose article,.cph-about-values article) {
+    box-shadow: 0 12px 30px #101d2e1c;
+  }
+  .cph-site :is(.cph-faq-item,.cph-about-purpose article)::before { transform: scaleX(1); }
+  .cph-site :is(.cph-links,.cph-detail-nav)>a:not(.cph-button):active::after,
+  .cph-site .cph-footer-main>div>a:active::after,
+  .cph-site .cph-footer-bottom>a:active::after,
+  .cph-site a:active .cph-motion-label::after,
+  .cph-site .cph-button:active .cph-button-label::after { transform: scaleX(1); }
+  .cph-site .cph-faq-item[open]::before { transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cph-site :is(.cph-hero-grid,.cph-service-hero-grid,.cph-lab-hero-grid,.cph-insights-hero-grid,.cph-show-hero-grid)>:nth-child(2):not([data-cph-reveal]) { animation: none; }
+    .cph-site [data-cph-reveal]:not(:focus-within) {
+      animation: cph-mobile-reveal var(--cph-reveal-time) ease-out calc(var(--cph-reveal-order,0) * var(--cph-reveal-step)) backwards;
+    }
+    .cph-site :is(.cph-service,.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card,.cph-faq-item,.cph-about-purpose article,.cph-about-values article)[data-cph-reveal]:not(:focus-within) {
+      animation-name: cph-mobile-card-lift;
+    }
+    .cph-site :is(.cph-faq-item,.cph-about-purpose article)[data-cph-reveal]::before {
+      animation: cph-accent-reveal var(--cph-reveal-time) ease-out backwards;
+    }
+    .cph-site .cph-links.is-open { animation: cph-mobile-menu-enter 380ms ease-out both; }
+    .cph-site .cph-links.is-open > a { animation: cph-mobile-menu-enter 440ms ease-out backwards; }
+    .cph-site .cph-links.is-open > a:nth-child(2) { animation-delay: 55ms; }
+    .cph-site .cph-links.is-open > a:nth-child(3) { animation-delay: 110ms; }
+    .cph-site .cph-links.is-open > a:nth-child(4) { animation-delay: 165ms; }
+    .cph-site .cph-links.is-open > a:nth-child(5) { animation-delay: 220ms; }
+    .cph-site .cph-links.is-open > a:not(.cph-button)[aria-current="location"]::after { animation: cph-accent-reveal 450ms ease-out both; }
+    .cph-site :is(.cph-button,.cph-service-action,.cph-text-link,.cph-menu,.cph-brand,.cph-faq-item summary):active { scale: .97; transition: scale 120ms ease-out; }
+    .cph-site .cph-illustration:not([data-cph-chart-play]) .cph-bar-value,
+    .cph-site .cph-illustration:not([data-cph-meter-play]) .cph-metrics>div>span { animation: none; }
+    .cph-site .cph-illustration[data-cph-chart-play] .cph-bar-value { animation: cph-chart-enter 1050ms ease-out both; }
+    .cph-site .cph-illustration[data-cph-meter-play] .cph-metrics>div>span { animation: cph-meter-enter 850ms ease-out both; }
+    .cph-site .cph-illustration[data-cph-chart-play] .cph-chart-bar:nth-of-type(3n+1) .cph-bar-value { animation-delay: 100ms; }
+    .cph-site .cph-illustration[data-cph-chart-play] .cph-chart-bar:nth-of-type(3n+2) .cph-bar-value { animation-delay: 200ms; }
+  }
+}
+@media (max-width: 800px) {
+  .cph-site .cph-links > a:not(.cph-button)::after { content: none; }
+  .cph-site .cph-links > a:not(.cph-button) .cph-nav-label { position: relative; display: inline-block; }
+  .cph-site .cph-links > a:not(.cph-button) .cph-nav-label::after {
+    content: ""; position: absolute; left: 0; right: 0;
+    bottom: calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));
+    height: var(--cph-link-line); background: var(--accent); opacity: var(--cph-link-line-opacity);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--motion-base) var(--motion-ease); pointer-events: none;
+  }
+  .cph-site .cph-links > a:not(.cph-button):is(:active,:focus-visible,[aria-current="location"]) .cph-nav-label::after { transform: scaleX(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .cph-site .cph-links.is-open > a[aria-current="location"] .cph-nav-label::after { animation: cph-accent-reveal 450ms ease-out both; }
+  }
+}
