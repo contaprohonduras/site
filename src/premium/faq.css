@@ -6,7 +6,7 @@
 .cph-faq-intro>p:not(.cph-kicker){font-size:17px;color:var(--muted);line-height:1.65;max-width:60ch}
 .cph-faq-contact{display:inline-flex;align-items:center;gap:10px;margin-top:26px;max-width:100%;flex-wrap:wrap;color:var(--accent)}
 .cph-faq-contact .cph-motion-label{position:relative}
-.cph-faq-contact .cph-motion-label::after{content:"";position:absolute;inset:auto 0 -5px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-faq-contact .cph-motion-label::after{content:"";position:absolute;inset:auto 0 calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease)}
 .cph-faq-contact:focus-visible .cph-motion-label::after{transform:scaleX(1)}
 .cph-faq-list{display:grid;gap:12px;min-width:0}
 .cph-faq-item{position:relative;min-width:0;border:1px solid var(--line);border-radius:var(--cph-editorial-card-radius);background:var(--white);transition:box-shadow var(--motion-base) var(--motion-ease)}

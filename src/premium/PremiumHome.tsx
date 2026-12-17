@@ -22,6 +22,7 @@ import './lab-theme.css';
 import './navigation.css';
 import './brand-accents.css';
 import './fiscal-calendar.css';
+import './adaptive-motion.css';
 import FAQ from './FAQ';
 import { pages } from './pages';
 import { offers } from './conversion';
@@ -129,6 +130,15 @@ function navigateSection(event:MouseEvent<HTMLDivElement>){
   }
 }
 export default function PremiumHome(){
+  useEffect(() => {
+    let active = true;
+    let dispose: (() => void) | undefined;
+    const moduleUrl = new URL('motion/interface.mjs', document.baseURI).href;
+    void import(/* @vite-ignore */ moduleUrl).then(({ initAdaptiveMotion }) => {
+      if (active) dispose = initAdaptiveMotion(document.querySelector('.cph-site'));
+    }).catch(() => { /* Motion is optional; content stays visible. */ });
+    return () => { active = false; dispose?.(); };
+  }, []);
   const [selectedService,setSelectedService]=useState<string>("Otro / necesito orientación");
   useEffect(()=>{const id=new URLSearchParams(window.location.search).get('servicio');const match=services.find(s=>s.number===id);if(match)setSelectedService(match.title);},[]);
   return <div className="cph-site" id="inicio" onClick={navigateSection}><a className="cph-skip" href="#contenido">Saltar al contenido</a><Header/><main id="contenido">

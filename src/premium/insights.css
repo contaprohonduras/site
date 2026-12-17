@@ -25,7 +25,7 @@
 .cph-site .cph-insights-card details>ol{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:16px}
 .cph-site .cph-insights-card details>a{text-decoration:none}
 .cph-site .cph-insights-card details>a .cph-motion-label{position:relative;min-width:0;max-width:100%}
-.cph-site .cph-insights-card details>a .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:var(--cph-editorial-line);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-site .cph-insights-card details>a .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
 .cph-site .cph-insights-card details>a svg{transition:transform var(--motion-base) var(--motion-ease)}
 .cph-site .cph-insights-card details>a:focus-visible .cph-motion-label::after{transform:scaleX(1)}
 @media(hover:hover) and (pointer:fine){.cph-site .cph-insights-card details>a:hover .cph-motion-label::after{transform:scaleX(1)}}

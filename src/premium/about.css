@@ -14,7 +14,7 @@
 .cph-about .cph-about-copy>p:not(.cph-kicker){font-size:17px;color:var(--muted);max-width:60ch;margin-bottom:18px}
 .cph-about .cph-about-action{margin-top:10px;max-width:100%}
 .cph-about .cph-about-action .cph-motion-label{position:relative;min-width:0}
-.cph-about .cph-about-action .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-about .cph-about-action .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
 .cph-about .cph-about-action:focus-visible .cph-motion-label::after{transform:scaleX(1)}
 .cph-about .cph-about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}
 .cph-about .cph-about-values article{display:flex;gap:14px;align-items:flex-start;min-width:0;cursor:default}

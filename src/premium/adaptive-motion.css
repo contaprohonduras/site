@@ -1,0 +1,119 @@
+/* CONTAPROH Adaptive Motion: progressive enhancement. */
+.cph-site {
+  --cph-enter-distance: 40px;
+  --cph-enter-time: 800ms;
+  --cph-reveal-time: 600ms;
+  --cph-reveal-step: 100ms;
+  --cph-reveal-x: 24px;
+  --cph-reveal-y: 14px;
+}
+@media (max-width: 800px) {
+  .cph-site {
+    --cph-enter-distance: 20px;
+    --cph-enter-time: 700ms;
+    --cph-reveal-time: 500ms;
+    --cph-reveal-step: 80ms;
+    --cph-reveal-x: 10px;
+    --cph-reveal-y: 10px;
+  }
+}
+@keyframes cph-enter-left {
+  from { opacity: 0; translate: calc(-1 * var(--cph-enter-distance)) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes cph-enter-right {
+  from { opacity: 0; translate: var(--cph-enter-distance) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes cph-reveal {
+  from { opacity: .72; translate: var(--cph-reveal-from-x, 0px) var(--cph-reveal-from-y, var(--cph-reveal-y)); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes cph-accent-reveal {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cph-site :is(.cph-hero-grid,.cph-service-hero-grid,.cph-lab-hero-grid,.cph-insights-hero-grid,.cph-show-hero-grid) > :first-child {
+    animation: cph-enter-left var(--cph-enter-time) ease-out;
+  }
+  .cph-site :is(.cph-hero-grid,.cph-service-hero-grid,.cph-lab-hero-grid,.cph-insights-hero-grid,.cph-show-hero-grid) > :nth-child(2) {
+    animation: cph-enter-right var(--cph-enter-time) ease-out;
+  }
+  .cph-site .cph-detail-hero:not(:has(.cph-service-hero-grid)) .cph-wrap {
+    animation: cph-enter-left var(--cph-enter-time) ease-out;
+  }
+  .cph-site [data-cph-reveal="left"] {
+    --cph-reveal-from-x: calc(-1 * var(--cph-reveal-x));
+    --cph-reveal-from-y: 0px;
+  }
+  .cph-site [data-cph-reveal="right"] {
+    --cph-reveal-from-x: var(--cph-reveal-x);
+    --cph-reveal-from-y: 0px;
+  }
+  .cph-site [data-cph-reveal] {
+    animation: cph-reveal var(--cph-reveal-time) var(--motion-ease, ease-out)
+      calc(var(--cph-reveal-order, 0) * var(--cph-reveal-step)) backwards;
+  }
+  .cph-site [data-cph-reveal]:focus-within,
+  .cph-site :is(.cph-hero-grid,.cph-service-hero-grid,.cph-lab-hero-grid,.cph-insights-hero-grid,.cph-show-hero-grid) > :focus-within {
+    animation: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .cph-site :is(.cph-service,.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card) {
+    box-shadow: 0 8px 20px rgb(12 37 64 / 8%);
+  }
+  .cph-site :is(.cph-service,.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card)::before {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cph-site :is(.cph-service,.cph-insights-card,.cph-lab-card,.cph-show-module,.cph-detail-card)[data-cph-reveal]::before {
+      animation: cph-accent-reveal var(--cph-reveal-time) var(--motion-ease, ease-out)
+        calc(var(--cph-reveal-order, 0) * var(--cph-reveal-step)) backwards;
+    }
+    .cph-site :is(.cph-button,.cph-service-action,.cph-text-link):active:not(:disabled) {
+      scale: .98;
+      transition: scale 150ms ease-out;
+    }
+  }
+  .cph-site :is(.cph-service-action,.cph-text-link):active .cph-motion-label::after,
+  .cph-site .cph-button:active .cph-button-label::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cph-site [data-cph-reveal] { animation: none !important; translate: none !important; opacity: 1 !important; }
+}
+
+/* Limit horizontal overflow during the secondary hero entrance without creating a scroll container. */
+@supports (overflow: clip) {
+  .cph-site :is(.cph-detail-hero,.cph-lab-hero,.cph-insights-hero,.cph-show-hero) { overflow-x: clip; }
+}
+/* Header brand: same animated underline as the navigation links. */
+.cph-site :is(.cph-header,.cph-footer) .cph-brand strong {
+  position: relative;
+  display: inline-block;
+}
+.cph-site :is(.cph-header,.cph-footer) .cph-brand strong::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom:calc(-1 * (var(--cph-brand-link-gap) + var(--cph-link-line)));
+  height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-base) var(--motion-ease);
+  pointer-events: none;
+}
+.cph-site :is(.cph-header,.cph-footer) .cph-brand:focus-visible strong::after,
+.cph-site :is(.cph-header,.cph-footer) .cph-brand:active strong::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .cph-site :is(.cph-header,.cph-footer) .cph-brand:hover strong::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cph-site :is(.cph-header,.cph-footer) .cph-brand strong::after { transition: none !important; }
+}
+/* Shared link underline token; does not affect card top accents. */
+.cph-site { --cph-link-line: 1px; --cph-link-line-opacity: 1; --cph-link-gap: -2px; --cph-brand-link-gap: 2px; }
+.cph-site .cph-footer .cph-brand strong::after { background: #a8ddd2; }

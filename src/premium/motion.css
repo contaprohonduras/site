@@ -11,7 +11,7 @@
 .cph-metrics>div{background:linear-gradient(145deg,#fff,#f1f5f2)}
 .cph-hero h1 span{color:#a8ddd2}
 .cph-links>a:not(.cph-button),.cph-detail-nav>a:not(.cph-button),.cph-footer-main>div>a,.cph-footer-bottom>a{position:relative}
-.cph-links>a:not(.cph-button)::after,.cph-detail-nav>a:not(.cph-button)::after,.cph-footer-main>div>a::after,.cph-footer-bottom>a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease)}
+.cph-links>a:not(.cph-button)::after,.cph-detail-nav>a:not(.cph-button)::after,.cph-footer-main>div>a::after,.cph-footer-bottom>a::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease)}
 .cph-links>a:focus-visible::after,.cph-detail-nav>a:focus-visible::after,.cph-footer-main>div>a:focus-visible::after,.cph-footer-bottom>a:focus-visible::after{transform:scaleX(1)}
 .cph-button,.cph-service,.cph-related a,.cph-detail-card,.cph-tool,.cph-check-options label{transition:transform var(--motion-base) var(--motion-ease),border-color var(--motion-base),box-shadow var(--motion-base),background-color var(--motion-base),color var(--motion-base)}
 .cph-service{position:relative;overflow:hidden}
@@ -63,7 +63,7 @@
 
 /* R9.2: local underline, existing link semantics; informational trust strip stays noninteractive */
 .cph-service-action .cph-motion-label,.cph-contact-link .cph-motion-label{position:relative;min-width:0;max-width:100%}
-.cph-service-action .cph-motion-label::after,.cph-contact-link .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-service-action .cph-motion-label::after,.cph-contact-link .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
 .cph-contact-link{width:fit-content;max-width:100%;transition:color var(--motion-base) var(--motion-ease)}
 .cph-contact-link .cph-motion-label::after{background:var(--accent-light)}
 .cph-service-action:focus-visible .cph-motion-label::after,.cph-contact-link:focus-visible .cph-motion-label::after{transform:scaleX(1)}
@@ -89,7 +89,7 @@
 @keyframes cph-meter-enter{from{transform:scaleX(.15);opacity:.65}to{transform:scaleX(1);opacity:1}}
 @keyframes cph-chart-enter{from{transform:scaleY(.15);opacity:.55}to{transform:scaleY(1);opacity:1}}
 .cph-button-label{position:relative;display:inline-block;min-width:0;max-width:100%}
-.cph-button-label::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-button-label::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
 .cph-button:not(:disabled):focus-visible .cph-button-label::after{transform:scaleX(1)}
 @media(hover:hover) and (pointer:fine){
 .cph-metrics>div:hover{transform:translateY(-3px);border-color:var(--accent);background:#fff;box-shadow:0 5px 14px #101d2e12}
@@ -135,7 +135,7 @@
 
 /* R9.8: technology CTA uses the shared text underline without changing its destination. */
 .cph-tech .cph-text-link .cph-motion-label{position:relative;min-width:0;max-width:100%}
-.cph-tech .cph-text-link .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
+.cph-tech .cph-text-link .cph-motion-label::after{content:"";position:absolute;left:0;right:0;bottom:calc(-1 * (var(--cph-link-gap) + var(--cph-link-line)));height:var(--cph-link-line);opacity:var(--cph-link-line-opacity);background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--motion-base) var(--motion-ease);pointer-events:none}
 .cph-tech .cph-text-link:focus-visible .cph-motion-label::after{transform:scaleX(1)}
 @media(hover:hover) and (pointer:fine){.cph-tech .cph-text-link:hover .cph-motion-label::after{transform:scaleX(1)}}
 @media(forced-colors:active){.cph-tech .cph-text-link .cph-motion-label::after{background:LinkText}}
